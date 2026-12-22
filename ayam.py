@@ -2,17 +2,18 @@ import random
 
 def start():
     hidup = True
-    hama = 0
-    ian = 0
-    stella = 0
-    tajem = 0
     jovan1 = True
     viken1 = True
     elbert1 = True
     block = False
+    hama = 0
+    ian = 0
+    stella = 0
+    tajem = 0
+    ult = 0
     nama = ["jovan", "viken", "elbert", "stat"]
     ngapain = ["nyerang", "block", "parry"]
-    ult = 0
+
 
 
     class aku:
@@ -38,7 +39,7 @@ def start():
         def __init__ (ini, nama, hp, mp, atk):
             super().__init__(nama, hp, mp, atk)
         def luka(ini,dmg):
-            badak = dmg * 0.7
+            badak = dmg * 0.8
             super().luka(badak)
 
     class Viken(aku):
@@ -71,7 +72,7 @@ def start():
     jovan = Jovan("Jovan",300,100,200)
     viken = Viken("Viken",150,150,300)
     elbert = Elbert("Elbert",100,200,100)  
-    boss = Boss("Boss",3000,5000,300)
+    boss = Boss("Boss",6767,5000,300)
 
 
     def ultj():
@@ -94,9 +95,9 @@ def start():
     def ultv():
         print("viken ult: the type of greed they talk about in the bible")
         print("viken mendadak laper, jadi dia makan bossnya")
-        boss.luka(300)
+        boss.luka(500)
         viken.hp += 300
-        print("viken kenyang dikit (+300 hp)")
+        print("viken kenyang dikit (+500 hp)")
 
     def pilih():
         saya = input(f"\npilih {nama}")
