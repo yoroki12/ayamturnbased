@@ -71,35 +71,42 @@ def start():
 
     jovan = Jovan("Jovan",300,100,200)
     viken = Viken("Viken",150,150,300)
-    elbert = Elbert("Elbert",100,200,100)  
+    elbert = Elbert("Elbert",150,200,100)  
     boss = Boss("Boss",6767,5000,300)
 
 
     def ultj():
-        print("Jovan ult: stress eating")
+        print("\nJovan ult: stress eating")
         print("karena jovan kena mental dia makan banyak banget sampe meledak")
-        boss.luka(jovan.hp)
+        boss.luka(800 - jovan.hp)
         viken.luka(30)
         elbert.luka(30)
         jovan.hp = 300
         print("jovan ngespawn lagi habis meledak")
 
     def ulte():
-        print("ELbert ult: H2H mantap")
+        print("\nELbert ult: H2H mantap")
         print("elbert ngeplay lagu h2h yang bikin satu team kena heal dan makin semangat")
-        jovan.hp = 300
-        viken.hp = 250
-        elbert.hp = 200
-        print("hp jovan jadi 300\nhp viken jadi 250\nhp elbert jadi 200")
+        print("")
+        for ini in (jovan, viken, elbert):
+            potion = random.randrange(100,300)
+            ini.hp += potion
+            print(f"{ini.nama} kena heal {potion} HP")
+
 
     def ultv():
-        print("viken ult: the type of greed they talk about in the bible")
+        print("\nViken ult: the type of greed they talk about in the bible")
         print("viken mendadak laper, jadi dia makan bossnya")
         boss.luka(500)
         viken.hp += 300
         print("viken kenyang dikit (+500 hp)")
 
     def pilih():
+        nonlocal ult
+        if ult >= 100:
+            ult = 100
+        else:
+            pass
         saya = input(f"\npilih {nama}")
         if saya == "jovan" and jovan1 == False:
             print("jovan udah mati kocak")
@@ -140,12 +147,19 @@ def start():
         print("Elbert:")
         print(f"hp = {elbert.hp}")
         print(f"mp= {elbert.mp}\n")
-        print(f"\n ult:{ult}")
+        if ult >= 100:
+            print(f"\nUltimate: Ready")
+        else:
+            print(f"Ultimate: {ult}")
+        if tajem > 0:
+            print(f"sisa pedang tajem: {tajem}")
+        else:
+            pass
 
 
     def menu():
         nonlocal block, hama, ian, stella, ult, tajem
-        if ult == 100 and "ultimate" not in ngapain :
+        if ult >= 100 and "ultimate" not in ngapain :
             ngapain.append("ultimate")
         else:
             pass
@@ -153,7 +167,6 @@ def start():
         if menu1.lower() == "nyerang":
             please = random.randrange(1,51)
             if hama == 1:
-                print("lagi mau nyerang")
                 boss.luka(jovan.atk)
                 ult += please
                 hama -=1
@@ -166,6 +179,7 @@ def start():
                 else:
                     boss.luka(viken.atk*2)
                     tajem -= 1
+                    print(f"sisa tajem: {tajem}")
                 ult += please
                 ian -= 1
                 ngapain.remove("pedang tajem")
@@ -176,10 +190,7 @@ def start():
                 ngapain.remove("heal")
                 ult += please
                 print("")
-            if ult >= 100:
-                ult = 100
-            else:
-                pass
+
 
         elif menu1.lower() == "block":
             block = True
@@ -216,10 +227,9 @@ def start():
             ian -= 1
             ngapain.remove("pedang tajem")
             if viken.mp >= 50:
-                nonlocal tajem
                 tajem += 3
                 print("3 attack selanjutnya double dmgnya (stackable)")
-                print(tajem)
+                print(f"sisa pedang tajem:{tajem}")
                 viken.mp -= 50
             else:
                 print("minimal mpnya 50 mas")
@@ -232,8 +242,13 @@ def start():
             if jovan.mp >= 20:
                 jovan.luka(pachinko)
                 ult += pachinko/2
-                print(f"ult nambah {pachinko/2}\n")
+                if ult >100:
+                    ult = 100
+                else:
+                    pass
+                print(f"ult nambah {pachinko/2}\nult:{ult}")
                 jovan.mp -= 20
+                pilih()
             else:
                 print("mpnya minimal 20 mas")
                 pilih()
@@ -264,11 +279,11 @@ def start():
             print("pilih yang bener!\n")
             return menu()
 
-
     while hidup:
         pilih()
+        print("")
         gacha = random.choice(nama)
-        pedangsakti = random.randrange(10,67)
+        pedangsakti = random.randrange(10,150)
         if block == False:
             if gacha == "elbert":
                 print("elbert diserang boss")
@@ -315,6 +330,12 @@ def start():
             print("viken mati")
             nama.remove("viken")
             viken1 = False
+
+        for ini in (elbert, jovan, viken):
+            if ini.hp < 0:
+                ini.hp = 0
+            else:
+                pass
 
         if jovan.hp <= 0 and viken.hp <= 0 and elbert.hp <= 0:
             hidup = False
